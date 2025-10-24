@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réunions Annuelles & Trimestrielles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .meeting-type-selector {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .meeting-type-btn {
+            padding: 20px 40px;
+            border: 3px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .meeting-type-btn .icon {
+            font-size: 2em;
+        }
+        
+        .meeting-type-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .meeting-type-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+        }
+        
+        .info-box ul li {
+            margin: 5px 0;
+        }
+        
+        .meeting-header {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .section {
+            margin: 30px 0;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-content {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+        
+        .checklist-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+        }
+        
+        .checklist-item.checked {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+        
+        .checklist-item label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 1.05em;
+        }
+        
+        .vto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .vto-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .vto-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .vto-card textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            resize: vertical;
+        }
+        
+        .vto-card textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .issues-list {
+            margin: 20px 0;
+        }
+        
+        .issue-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid #ff9800;
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            gap: 15px;
+            align-items: start;
+        }
+        
+        .issue-number {
+            background: #ff9800;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .issue-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .issue-content input {
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .issue-content input:focus {
+            outline: none;
+            border-color: #ff9800;
+        }
+        
+        .issue-priority {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .priority-btn {
+            padding: 5px 15px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .priority-btn.high {
+            border-color: #f44336;
+            color: #f44336;
+        }
+        
+        .priority-btn.high.active {
+            background: #f44336;
+            color: white;
+        }
+        
+        .priority-btn.medium {
+            border-color: #ff9800;
+            color: #ff9800;
+        }
+        
+        .priority-btn.medium.active {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .priority-btn.low {
+            border-color: #4caf50;
+            color: #4caf50;
+        }
+        
+        .priority-btn.low.active {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .delete-btn {
+            padding: 8px 15px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: all 0.3s;
+        }
+        
+        .delete-btn:hover {
+            background: #d32f2f;
+            transform: scale(1.1);
+        }
+        
+        .add-btn {
+            padding: 12px 25px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .add-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .progress-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .progress-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .progress-card h3 {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .progress-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        
+        .notes-section {
+            margin: 30px 0;
+        }
+        
+        .notes-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+        }
+        
+        .notes-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+        
+        .meeting-content {
+            display: none;
+        }
+        
+        .meeting-content.active {
+            display: block;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .button-group, .add-btn, .delete-btn, .meeting-type-selector {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .meeting-type-selector {
+                flex-direction: column;
+            }
+            .vto-grid {
+                grid-template-columns: 1fr;
+            }
+            .issue-item {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav
+      style="
+        background-color: #333;
+        padding: 10px 0;
+        border-radius: 5px;
+        margin-bottom: 20px;
+      "
+    >
+      <ul style="list-style-type: none; text-align: center">
+        <li style="display: inline; margin: 0 15px">
+          <a
+            href="index.html"
+            style="color: white; text-decoration: none; font-weight: bold"
+            >Accueil</a
+          >
+        </li>
+      </ul>
+    </nav>
+    <div class="container">
+        <h1>Réunions Annuelles & Trimestrielles</h1>
+        <p class="subtitle">Réunions Annuelles & Trimestrielles - Outils de Planification</p>
+        
+        <div class="meeting-type-selector">
+            <button class="meeting-type-btn active" onclick="selectMeetingType('annual')">
+                <div class="icon">📆</div>
+                <div>Réunion Annuelle</div>
+                <div style="font-size: 0.8em; opacity: 0.8;">(2 jours)</div>
+            </button>
+            <button class="meeting-type-btn" onclick="selectMeetingType('quarterly')">
+                <div class="icon">📋</div>
+                <div>Réunion Trimestrielle</div>
+                <div style="font-size: 0.8em; opacity: 0.8;">(1 jour)</div>
+            </button>
+        </div>
+        
+        <!-- ANNUAL MEETING CONTENT -->
+        <div id="annual-content" class="meeting-content active">
+            <div class="info-box">
+                <h3>📌 Réunion de Planification Annuelle (2 jours)</h3>
+                <ul>
+                    <li><strong>Objectif :</strong> Définir la vision et la direction pour l'année à venir</li>
+                    <li><strong>Participants :</strong> Équipe de direction / Leadership team</li>
+                    <li><strong>Durée :</strong> 1 jour complet (8 heures)</li>
+                    <li><strong>Fréquence :</strong> Fin de chaque trimestre (Q1, Q2, Q3, Q4)</li>
+                    <li><strong>Livrable :</strong> Revue des Rocks, Nouveaux Rocks pour le trimestre suivant</li>
+                </ul>
+            </div>
+            
+            <div class="meeting-header">
+                <h2 style="color: #667eea; margin-bottom: 15px;">Informations de la Réunion</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Entreprise / Organisation</label>
+                        <input type="text" id="quarterly-company" placeholder="Nom de l'entreprise">
+                    </div>
+                    <div class="form-group">
+                        <label>Année</label>
+                        <input type="number" id="quarterly-year" min="2024" max="2030" value="2025">
+                    </div>
+                    <div class="form-group">
+                        <label>Trimestre</label>
+                        <select id="quarterly-quarter">
+                            <option value="Q1">Q1 (Janvier - Mars)</option>
+                            <option value="Q2">Q2 (Avril - Juin)</option>
+                            <option value="Q3">Q3 (Juillet - Septembre)</option>
+                            <option value="Q4">Q4 (Octobre - Décembre)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date de la Réunion</label>
+                        <input type="date" id="quarterly-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Lieu</label>
+                        <input type="text" id="quarterly-location" placeholder="Ex: Salle de conférence A">
+                    </div>
+                    <div class="form-group">
+                        <label>Facilitateur</label>
+                        <input type="text" id="quarterly-facilitator" placeholder="Nom du facilitateur">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AGENDA TRIMESTRIEL -->
+            <div class="section">
+                <div class="section-title">
+                    <span>📋 Agenda de la Réunion Trimestrielle</span>
+                </div>
+                
+                <div class="section-content">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Checklist</h3>
+                    <ul class="checklist">
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-1" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-1">1. Segue (Check-in et Tour de table) - 15 min</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-2" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-2">2. Revue de l'état de l'entreprise (Scorecard) - 30 min</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-3" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-3">3. Revue des Rocks du trimestre écoulé - 45 min</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-4" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-4">4. Feedback des clients et employés - 30 min</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-5" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-5">5. Revue et mise à jour du V/TO si nécessaire - 30 min</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-6" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-6">6. Établir la Issues List - 30 min</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-7" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-7">7. Résoudre les problèmes prioritaires (IDS) - 2 heures</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-8" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-8">8. Définir les Rocks pour le prochain trimestre - 1 heure</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-9" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-9">9. Cascade messages (Communication à l'équipe) - 15 min</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="quarterly-check-10" onchange="updateProgress('quarterly')">
+                            <label for="quarterly-check-10">10. Conclusion et évaluation de la réunion - 15 min</label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- REVUE DES ROCKS -->
+            <div class="section">
+                <div class="section-title">
+                    <span>✅ Revue des Rocks du Trimestre Écoulé</span>
+                </div>
+                
+                <div class="section-content">
+                    <div class="form-group">
+                        <label>Nombre de Rocks Complétés</label>
+                        <input type="number" id="quarterly-rocks-completed" min="0" placeholder="Ex: 5" onchange="calculateRocksCompletion()">
+                    </div>
+                    <div class="form-group" style="margin-top: 15px;">
+                        <label>Nombre Total de Rocks</label>
+                        <input type="number" id="quarterly-rocks-total" min="0" placeholder="Ex: 7" onchange="calculateRocksCompletion()">
+                    </div>
+                    <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px; border: 2px solid #667eea;">
+                        <strong>Taux de Complétion des Rocks:</strong>
+                        <div style="font-size: 2em; color: #667eea; font-weight: bold; text-align: center; margin-top: 10px;" id="rocks-completion-rate">0%</div>
+                        <div style="text-align: center; color: #666; margin-top: 5px;">Objectif EOS: 80%</div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Leçons Apprises du Trimestre</label>
+                        <textarea class="notes-textarea" id="quarterly-lessons" placeholder="Qu'avons-nous appris ce trimestre?&#10;Qu'est-ce qui a bien fonctionné?&#10;Qu'est-ce qui doit être amélioré?"></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SCORECARD REVUE -->
+            <div class="section">
+                <div class="section-title">
+                    <span>📊 Revue de l'État de l'Entreprise</span>
+                </div>
+                
+                <div class="section-content">
+                    <div class="vto-grid">
+                        <div class="vto-card">
+                            <h3>💰 Performance Financière</h3>
+                            <textarea placeholder="Revenus, profits, marges...&#10;&#10;Ex:&#10;- Revenus Q: 1.2M€ (+15%)&#10;- Profit: 240K€ (20%)&#10;- Cash flow: Positif"></textarea>
+                        </div>
+                        
+                        <div class="vto-card">
+                            <h3>👥 Équipe et Personnes</h3>
+                            <textarea placeholder="Nouvelles embauches, départs, formation...&#10;&#10;Ex:&#10;- 2 nouvelles recrues&#10;- Formation leadership complétée&#10;- Satisfaction équipe: 8/10"></textarea>
+                        </div>
+                        
+                        <div class="vto-card">
+                            <h3>😊 Satisfaction Client</h3>
+                            <textarea placeholder="NPS, feedback, témoignages...&#10;&#10;Ex:&#10;- NPS: 65&#10;- 15 nouveaux clients&#10;- Taux de rétention: 92%"></textarea>
+                        </div>
+                        
+                        <div class="vto-card">
+                            <h3>🚀 Croissance et Marché</h3>
+                            <textarea placeholder="Parts de marché, nouveaux produits...&#10;&#10;Ex:&#10;- Lancement produit X réussi&#10;- 3 nouveaux partenariats&#10;- Expansion région Y"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NOUVEAUX ROCKS -->
+            <div class="section">
+                <div class="section-title">
+                    <span>🎯 Rocks pour le Prochain Trimestre</span>
+                </div>
+                
+                <div class="section-content">
+                    <div class="info-box" style="background: #fff3e0; border-color: #ff9800;">
+                        <h3 style="color: #e65100;">💡 Rappel: Critères pour de Bons Rocks</h3>
+                        <ul>
+                            <li>3-7 priorités maximum par personne/équipe</li>
+                            <li>Spécifiques et mesurables</li>
+                            <li>Atteignables en 90 jours</li>
+                            <li>Importantes pour atteindre le plan annuel</li>
+                            <li>Un propriétaire responsable par Rock</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Rocks d'Entreprise pour le Prochain Trimestre</label>
+                        <textarea class="notes-textarea" id="quarterly-company-rocks" placeholder="Listez les 3-7 Rocks de l'entreprise:&#10;&#10;1. [Rock 1] - Responsable: [Nom]&#10;2. [Rock 2] - Responsable: [Nom]&#10;3. [Rock 3] - Responsable: [Nom]"></textarea>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Rocks d'Équipe</label>
+                        <textarea class="notes-textarea" id="quarterly-team-rocks" placeholder="Listez les Rocks par département/équipe..."></textarea>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Rocks Individuels (Leadership Team)</label>
+                        <textarea class="notes-textarea" id="quarterly-individual-rocks" placeholder="Listez les Rocks individuels de chaque membre du leadership team..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ISSUES LIST -->
+            <div class="section">
+                <div class="section-title">
+                    <span>⚠️ Issues List - Problèmes à Résoudre</span>
+                    <button class="add-btn" onclick="addIssue('quarterly')" style="background: white; color: #667eea;">+ Ajouter Problème</button>
+                </div>
+                
+                <div class="issues-list" id="quarterly-issues">
+                    <p style="text-align: center; color: #999; padding: 40px;">Aucun problème ajouté. Cliquez sur "+ Ajouter Problème"</p>
+                </div>
+            </div>
+            
+            <!-- CASCADE MESSAGES -->
+            <div class="section">
+                <div class="section-title">
+                    <span>📢 Cascade Messages - Communications à Partager</span>
+                </div>
+                
+                <div class="section-content">
+                    <div class="form-group">
+                        <label>Messages Clés à Communiquer à l'Équipe</label>
+                        <textarea class="notes-textarea" id="quarterly-cascade" placeholder="Quels sont les messages principaux à partager avec l'équipe après cette réunion?&#10;&#10;Ex:&#10;- Nos 3 priorités du trimestre sont...&#10;- Changements dans l'organisation...&#10;- Célébration des victoires..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NOTES -->
+            <div class="notes-section">
+                <h3 style="color: #667eea; margin-bottom: 15px;">📝 Notes et Commentaires</h3>
+                <textarea id="quarterly-notes" class="notes-textarea" placeholder="Notes additionnelles, décisions prises, actions de suivi..."></textarea>
+            </div>
+            
+            <!-- PROGRESS -->
+            <div class="progress-section">
+                <h2 style="text-align: center; font-size: 2em; margin-bottom: 20px;">📊 Progression de la Réunion</h2>
+                <div class="progress-grid">
+                    <div class="progress-card">
+                        <h3>Checklist Complétée</h3>
+                        <div class="value" id="quarterly-progress">0/10</div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>Rocks Complétés</h3>
+                        <div class="value" id="quarterly-rocks-rate">0%</div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>Problèmes Identifiés</h3>
+                        <div class="value" id="quarterly-issues-count">0</div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>Taux de Complétion</h3>
+                        <div class="value" id="quarterly-completion">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BUTTONS -->
+        <div class="button-group">
+            <button class="btn btn-success" onclick="calculateProgress()">📊 Mettre à Jour Progression</button>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimer / PDF</button>
+            <button class="btn btn-secondary" onclick="exportData()">💾 Exporter Données</button>
+            <button class="btn btn-secondary" onclick="resetForm()">🔄 Réinitialiser</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentMeetingType = 'annual';
+        let issueCounters = {
+            annual: 0,
+            quarterly: 0
+        };
+        
+        // Set default dates
+        document.getElementById('annual-start-date').valueAsDate = new Date();
+        const endDate = new Date();
+        endDate.setDate(endDate.getDate() + 1);
+        document.getElementById('annual-end-date').valueAsDate = endDate;
+        document.getElementById('quarterly-date').valueAsDate = new Date();
+        
+        function selectMeetingType(type) {
+            currentMeetingType = type;
+            
+            // Update buttons
+            document.querySelectorAll('.meeting-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.meeting-type-btn').classList.add('active');
+            
+            // Show/hide content
+            document.getElementById('annual-content').classList.remove('active');
+            document.getElementById('quarterly-content').classList.remove('active');
+            document.getElementById(`${type}-content`).classList.add('active');
+        }
+        
+        function updateProgress(type) {
+            const checkboxes = document.querySelectorAll(`#${type}-content input[type="checkbox"]`);
+            let checked = 0;
+            
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    checked++;
+                    checkbox.closest('.checklist-item').classList.add('checked');
+                } else {
+                    checkbox.closest('.checklist-item').classList.remove('checked');
+                }
+            });
+            
+            const total = checkboxes.length;
+            const percentage = total > 0 ? Math.round((checked / total) * 100) : 0;
+            
+            document.getElementById(`${type}-progress`).textContent = `${checked}/${total}`;
+            document.getElementById(`${type}-completion`).textContent = `${percentage}%`;
+            
+            // Update V/TO progress for annual
+            if (type === 'annual') {
+                let vtoFilled = 0;
+                const vtoFields = ['values', 'core-focus', '10year', 'target', 'marketing', '3year'];
+                vtoFields.forEach(field => {
+                    const value = document.getElementById(`annual-${field}`).value;
+                    if (value && value.trim().length > 0) {
+                        vtoFilled++;
+                    }
+                });
+                document.getElementById('annual-vto-progress').textContent = `${vtoFilled}/6`;
+            }
+        }
+        
+        function addIssue(type) {
+            issueCounters[type]++;
+            const issueId = `${type}-issue-${Date.now()}`;
+            const container = document.getElementById(`${type}-issues`);
+            
+            // Remove empty message if exists
+            const emptyMsg = container.querySelector('p');
+            if (emptyMsg) {
+                emptyMsg.remove();
+            }
+            
+            const issueHTML = `
+                <div class="issue-item" id="${issueId}">
+                    <div class="issue-number">${issueCounters[type]}</div>
+                    <div class="issue-content">
+                        <input type="text" placeholder="Décrivez le problème..." onchange="saveData()">
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <div>
+                                <label style="font-size: 0.9em; color: #666;">Priorité:</label>
+                                <div class="issue-priority">
+                                    <button class="priority-btn high" onclick="setPriority('${issueId}', 'high')">Haute</button>
+                                    <button class="priority-btn medium active" onclick="setPriority('${issueId}', 'medium')">Moyenne</button>
+                                    <button class="priority-btn low" onclick="setPriority('${issueId}', 'low')">Basse</button>
+                                </div>
+                            </div>
+                            <div style="flex: 1;">
+                                <label style="font-size: 0.9em; color: #666;">Responsable:</label>
+                                <input type="text" placeholder="Nom du responsable" style="margin-top: 5px;" onchange="saveData()">
+                            </div>
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteIssue('${issueId}', '${type}')">🗑️</button>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', issueHTML);
+            updateIssuesCount(type);
+        }
+        
+        function setPriority(issueId, priority) {
+            const issue = document.getElementById(issueId);
+            issue.querySelectorAll('.priority-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            issue.querySelector(`.priority-btn.${priority}`).classList.add('active');
+            saveData();
+        }
+        
+        function deleteIssue(issueId, type) {
+            if (confirm('Supprimer ce problème?')) {
+                document.getElementById(issueId).remove();
+                
+                // Renumber issues
+                const container = document.getElementById(`${type}-issues`);
+                const issues = container.querySelectorAll('.issue-item');
+                
+                if (issues.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: #999; padding: 40px;">Aucun problème ajouté. Cliquez sur "+ Ajouter Problème"</p>';
+                    issueCounters[type] = 0;
+                } else {
+                    issues.forEach((issue, index) => {
+                        issue.querySelector('.issue-number').textContent = index + 1;
+                    });
+                    issueCounters[type] = issues.length;
+                }
+                
+                updateIssuesCount(type);
+            }
+        }
+        
+        function updateIssuesCount(type) {
+            const container = document.getElementById(`${type}-issues`);
+            const count = container.querySelectorAll('.issue-item').length;
+            document.getElementById(`${type}-issues-count`).textContent = count;
+        }
+        
+        function calculateRocksCompletion() {
+            const completed = parseInt(document.getElementById('quarterly-rocks-completed').value) || 0;
+            const total = parseInt(document.getElementById('quarterly-rocks-total').value) || 0;
+            
+            const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
+            document.getElementById('rocks-completion-rate').textContent = rate + '%';
+            document.getElementById('quarterly-rocks-rate').textContent = rate + '%';
+            
+            // Change color based on rate
+            const rateElement = document.getElementById('rocks-completion-rate');
+            if (rate >= 80) {
+                rateElement.style.color = '#4caf50';
+            } else if (rate >= 60) {
+                rateElement.style.color = '#ff9800';
+            } else {
+                rateElement.style.color = '#f44336';
+            }
+        }
+        
+        function calculateProgress() {
+            updateProgress(currentMeetingType);
+            if (currentMeetingType === 'quarterly') {
+                calculateRocksCompletion();
+            }
+            
+            // Scroll to progress section
+            document.querySelector('.progress-section').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+        }
+        
+        function exportData() {
+            const type = currentMeetingType;
+            let data = `========================================\n`;
+            data += `EOS ${type === 'annual' ? 'RÉUNION ANNUELLE' : 'RÉUNION TRIMESTRIELLE'}\n`;
+            data += `========================================\n\n`;
+            
+            if (type === 'annual') {
+                const company = document.getElementById('annual-company').value || 'Non spécifié';
+                const year = document.getElementById('annual-year').value;
+                const startDate = document.getElementById('annual-start-date').value;
+                const endDate = document.getElementById('annual-end-date').value;
+                const location = document.getElementById('annual-location').value;
+                const facilitator = document.getElementById('annual-facilitator').value;
+                
+                data += `Entreprise: ${company}\n`;
+                data += `Année: ${year}\n`;
+                data += `Dates: ${startDate} au ${endDate}\n`;
+                data += `Lieu: ${location}\n`;
+                data += `Facilitateur: ${facilitator}\n\n`;
+                
+                data += `V/TO - VISION/TRACTION ORGANIZER\n`;
+                data += `${'='.repeat(50)}\n\n`;
+                
+                data += `VALEURS FONDAMENTALES:\n${document.getElementById('annual-values').value || 'Non renseigné'}\n\n`;
+                data += `CORE FOCUS:\n${document.getElementById('annual-core-focus').value || 'Non renseigné'}\n\n`;
+                data += `OBJECTIF 10 ANS:\n${document.getElementById('annual-10year').value || 'Non renseigné'}\n\n`;
+                data += `CIBLE MARKETING:\n${document.getElementById('annual-target').value || 'Non renseigné'}\n\n`;
+                data += `PROMESSE MARKETING:\n${document.getElementById('annual-marketing').value || 'Non renseigné'}\n\n`;
+                data += `FOCUS 3 ANS:\n${document.getElementById('annual-3year').value || 'Non renseigné'}\n\n`;
+                
+                data += `PLAN D'UN AN\n`;
+                data += `${'='.repeat(50)}\n`;
+                data += `Revenus: ${document.getElementById('annual-revenue').value || 'Non renseigné'}\n`;
+                data += `Profit: ${document.getElementById('annual-profit').value || 'Non renseigné'}\n`;
+                data += `Autre: ${document.getElementById('annual-other').value || 'Non renseigné'}\n\n`;
+                data += `Objectifs:\n${document.getElementById('annual-goals').value || 'Non renseigné'}\n\n`;
+                
+            } else {
+                const company = document.getElementById('quarterly-company').value || 'Non spécifié';
+                const year = document.getElementById('quarterly-year').value;
+                const quarter = document.getElementById('quarterly-quarter').value;
+                const date = document.getElementById('quarterly-date').value;
+                const location = document.getElementById('quarterly-location').value;
+                const facilitator = document.getElementById('quarterly-facilitator').value;
+                
+                data += `Entreprise: ${company}\n`;
+                data += `Période: ${quarter} ${year}\n`;
+                data += `Date: ${date}\n`;
+                data += `Lieu: ${location}\n`;
+                data += `Facilitateur: ${facilitator}\n\n`;
+                
+                data += `REVUE DES ROCKS\n`;
+                data += `${'='.repeat(50)}\n`;
+                const completed = document.getElementById('quarterly-rocks-completed').value || 0;
+                const total = document.getElementById('quarterly-rocks-total').value || 0;
+                const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
+                data += `Rocks complétés: ${completed}/${total} (${rate}%)\n\n`;
+                data += `Leçons apprises:\n${document.getElementById('quarterly-lessons').value || 'Non renseigné'}\n\n`;
+                
+                data += `NOUVEAUX ROCKS\n`;
+                data += `${'='.repeat(50)}\n`;
+                data += `Rocks d'entreprise:\n${document.getElementById('quarterly-company-rocks').value || 'Non renseigné'}\n\n`;
+                data += `Rocks d'équipe:\n${document.getElementById('quarterly-team-rocks').value || 'Non renseigné'}\n\n`;
+                data += `Rocks individuels:\n${document.getElementById('quarterly-individual-rocks').value || 'Non renseigné'}\n\n`;
+                
+                data += `CASCADE MESSAGES:\n${document.getElementById('quarterly-cascade').value || 'Non renseigné'}\n\n`;
+            }
+            
+            // Issues
+            data += `LISTE DES PROBLÈMES\n`;
+            data += `${'='.repeat(50)}\n`;
+            const issues = document.querySelectorAll(`#${type}-issues .issue-item`);
+            if (issues.length === 0) {
+                data += `Aucun problème identifié\n\n`;
+            } else {
+                issues.forEach((issue, index) => {
+                    const description = issue.querySelector('input[type="text"]').value;
+                    const responsible = issue.querySelectorAll('input[type="text"]')[1].value;
+                    const priority = issue.querySelector('.priority-btn.active').textContent;
+                    data += `${index + 1}. ${description}\n`;
+                    data += `   Priorité: ${priority} | Responsable: ${responsible}\n\n`;
+                });
+            }
+            
+            // Notes
+            const notes = document.getElementById(`${type}-notes`).value;
+            if (notes) {
+                data += `NOTES:\n${notes}\n\n`;
+            }
+            
+            // Export
+            const blob = new Blob([data], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `EOS_${type === 'annual' ? 'Reunion_Annuelle' : 'Reunion_Trimestrielle'}_${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            alert('✅ Données exportées avec succès !');
+        }
+        
+        function saveData() {
+            // Auto-save functionality could be implemented here
+            console.log('Data saved');
+        }
+        
+        function resetForm() {
+            if (confirm('⚠️ Êtes-vous sûr de vouloir réinitialiser tout le formulaire? Toutes les données seront perdues.')) {
+                location.reload();
+            }
+        }
+        
+        // Initialize progress
+        updateProgress('annual');
+        updateProgress('quarterly');
+        
+        // Auto-save every 30 seconds
+        setInterval(saveData, 30000);
+    </script>
+</body>
+</html></strong> 2 jours complets (en dehors des bureaux recommandé)</li>
+                    <li><strong>Livrable :</strong> V/TO complété, Plan d'un an, Rocks Q1</li>
+                </ul>
+            </div>
+            
+            <div class="meeting-header">
+                <h2 style="color: #667eea; margin-bottom: 15px;">Informations de la Réunion</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Entreprise / Organisation</label>
+                        <input type="text" id="annual-company" placeholder="Nom de l'entreprise">
+                    </div>
+                    <div class="form-group">
+                        <label>Année</label>
+                        <input type="number" id="annual-year" min="2024" max="2030" value="2025">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date de Début</label>
+                        <input type="date" id="annual-start-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Date de Fin</label>
+                        <input type="date" id="annual-end-date">
+                    </div>
+                    <div class="form-group">
+                        <label>Lieu</label>
+                        <input type="text" id="annual-location" placeholder="Ex: Hôtel X, Salle de conférence">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Facilitateur</label>
+                    <input type="text" id="annual-facilitator" placeholder="Nom du facilitateur">
+                </div>
+            </div>
+            
+            <!-- AGENDA JOUR 1 -->
+            <div class="section">
+                <div class="section-title">
+                    <span>📅 JOUR 1 - État des Lieux & Vision</span>
+                </div>
+                
+                <div class="section-content">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Checklist du Jour 1</h3>
+                    <ul class="checklist">
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-1" onchange="updateProgress('annual')">
+                            <label for="annual-check-1">1. Check-in : Tour de table des participants</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-2" onchange="updateProgress('annual')">
+                            <label for="annual-check-2">2. Revue de l'année écoulée (succès et leçons)</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-3" onchange="updateProgress('annual')">
+                            <label for="annual-check-3">3. Analyse SWOT (Forces, Faiblesses, Opportunités, Menaces)</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-4" onchange="updateProgress('annual')">
+                            <label for="annual-check-4">4. Revue et mise à jour des Valeurs Fondamentales</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-5" onchange="updateProgress('annual')">
+                            <label for="annual-check-5">5. Confirmation/mise à jour du Core Focus</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-6" onchange="updateProgress('annual')">
+                            <label for="annual-check-6">6. Définir/Confirmer la Cible Marketing</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-7" onchange="updateProgress('annual')">
+                            <label for="annual-check-7">7. Objectif sur 10 ans (Long-term target)</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-8" onchange="updateProgress('annual')">
+                            <label for="annual-check-8">8. Image Marketing / Garantie / Proposition de valeur unique</label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- V/TO SECTION -->
+            <div class="section">
+                <div class="section-title">
+                    <span>🎯 V/TO - Vision/Traction Organizer</span>
+                </div>
+                
+                <div class="vto-grid">
+                    <div class="vto-card">
+                        <h3>📍 Valeurs Fondamentales</h3>
+                        <textarea placeholder="Listez vos 3-7 valeurs fondamentales...&#10;Ex:&#10;- Intégrité&#10;- Excellence&#10;- Innovation" id="annual-values"></textarea>
+                    </div>
+                    
+                    <div class="vto-card">
+                        <h3>🎯 Core Focus</h3>
+                        <textarea placeholder="Purpose (Pourquoi) + Niche (Quoi)&#10;&#10;Purpose: Pourquoi existons-nous?&#10;Niche: Qu'est-ce que nous faisons le mieux?" id="annual-core-focus"></textarea>
+                    </div>
+                    
+                    <div class="vto-card">
+                        <h3>🔟 Objectif 10 Ans</h3>
+                        <textarea placeholder="Où voulons-nous être dans 10 ans?&#10;&#10;Soyez spécifique et mesurable.&#10;Ex: 100M€ de revenus, 500 employés" id="annual-10year"></textarea>
+                    </div>
+                    
+                    <div class="vto-card">
+                        <h3>🎬 Cible Marketing</h3>
+                        <textarea placeholder="Qui est votre client idéal?&#10;&#10;- Démographie&#10;- Psychographie&#10;- Besoins/Problèmes" id="annual-target"></textarea>
+                    </div>
+                    
+                    <div class="vto-card">
+                        <h3>📣 Promesse Marketing</h3>
+                        <textarea placeholder="Quelle est votre proposition de valeur unique?&#10;&#10;Qu'est-ce qui vous différencie?" id="annual-marketing"></textarea>
+                    </div>
+                    
+                    <div class="vto-card">
+                        <h3>🔮 Focus 3 Ans</h3>
+                        <textarea placeholder="Où serons-nous dans 3 ans?&#10;&#10;Objectifs spécifiques et mesurables pour 3 ans" id="annual-3year"></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AGENDA JOUR 2 -->
+            <div class="section">
+                <div class="section-title">
+                    <span>📅 JOUR 2 - Plan d'Action & Rocks</span>
+                </div>
+                
+                <div class="section-content">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Checklist du Jour 2</h3>
+                    <ul class="checklist">
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-9" onchange="updateProgress('annual')">
+                            <label for="annual-check-9">9. Définir les objectifs d'un an (revenus, profit, mesurables)</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-10" onchange="updateProgress('annual')">
+                            <label for="annual-check-10">10. Identifier les 3-7 Rocks de l'entreprise pour Q1</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-11" onchange="updateProgress('annual')">
+                            <label for="annual-check-11">11. Issues List - Identifier et prioriser les problèmes</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-12" onchange="updateProgress('annual')">
+                            <label for="annual-check-12">12. Résoudre les 3 problèmes les plus critiques (IDS)</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-13" onchange="updateProgress('annual')">
+                            <label for="annual-check-13">13. Définir les Rocks individuels pour chaque membre</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-14" onchange="updateProgress('annual')">
+                            <label for="annual-check-14">14. Confirmer les responsabilités (Accountability Chart)</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-15" onchange="updateProgress('annual')">
+                            <label for="annual-check-15">15. Planifier les dates des réunions trimestrielles</label>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="annual-check-16" onchange="updateProgress('annual')">
+                            <label for="annual-check-16">16. Conclusion : Résumé et prochaines étapes</label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- PLAN 1 AN -->
+            <div class="section">
+                <div class="section-title">
+                    <span>📊 Plan d'Un An</span>
+                </div>
+                
+                <div class="section-content">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Objectif de Revenus</label>
+                            <input type="text" id="annual-revenue" placeholder="Ex: 5 000 000 €">
+                        </div>
+                        <div class="form-group">
+                            <label>Objectif de Profit</label>
+                            <input type="text" id="annual-profit" placeholder="Ex: 1 000 000 €">
+                        </div>
+                        <div class="form-group">
+                            <label>Autre Mesurable Clé</label>
+                            <input type="text" id="annual-other" placeholder="Ex: 50 nouveaux clients">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Objectifs Additionnels de l'Année</label>
+                        <textarea id="annual-goals" class="notes-textarea" placeholder="Listez tous les objectifs clés pour l'année..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ISSUES LIST -->
+            <div class="section">
+                <div class="section-title">
+                    <span>⚠️ Issues List - Liste des Problèmes</span>
+                    <button class="add-btn" onclick="addIssue('annual')" style="background: white; color: #667eea;">+ Ajouter Problème</button>
+                </div>
+                
+                <div class="issues-list" id="annual-issues">
+                    <p style="text-align: center; color: #999; padding: 40px;">Aucun problème ajouté. Cliquez sur "+ Ajouter Problème"</p>
+                </div>
+            </div>
+            
+            <!-- NOTES -->
+            <div class="notes-section">
+                <h3 style="color: #667eea; margin-bottom: 15px;">📝 Notes et Commentaires</h3>
+                <textarea id="annual-notes" class="notes-textarea" placeholder="Notes additionnelles, décisions prises, actions de suivi..."></textarea>
+            </div>
+            
+            <!-- PROGRESS -->
+            <div class="progress-section">
+                <h2 style="text-align: center; font-size: 2em; margin-bottom: 20px;">📊 Progression de la Réunion</h2>
+                <div class="progress-grid">
+                    <div class="progress-card">
+                        <h3>Checklist Complétée</h3>
+                        <div class="value" id="annual-progress">0/16</div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>V/TO Sections</h3>
+                        <div class="value" id="annual-vto-progress">0/6</div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>Problèmes Identifiés</h3>
+                        <div class="value" id="annual-issues-count">0</div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>Taux de Complétion</h3>
+                        <div class="value" id="annual-completion">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- QUARTERLY MEETING CONTENT -->
+        <div id="quarterly-content" class="meeting-content">
+            <div class="info-box">
+                <h3>📌 Réunion Trimestrielle (1 jour)</h3>
+                <ul>
+                    <li><strong>Objectif :</strong> Revoir les résultats du trimestre et planifier le prochain</li>
+                    <li><strong>Participants :</strong> Équipe de direction / Leadership team</li>
+                    <li><strong>Durée :
